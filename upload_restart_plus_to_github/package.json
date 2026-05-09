@@ -1,0 +1,10 @@
+{
+  "name": "mir-vokrug-nas-restart-plus",
+  "version": "1.0.0",
+  "description": "Сайт школьного туристического клуба «Мир вокруг нас» с расширенными функциями",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "license": "MIT"
+}

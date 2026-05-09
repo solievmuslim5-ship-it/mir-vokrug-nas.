@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Мир вокруг нас — школьный туристический клуб</title>
+  <style>
+    :root{
+      --bg:#f7f0e2;--bg2:#e9f3eb;--paper:rgba(255,253,246,.93);
+      --green:#2f6f4e;--green-dark:#1f4f36;--soft:#e5f2e9;
+      --blue:#5d8fc9;--blue-soft:#e8f1fb;--orange:#f0a43c;--orange-soft:#fff0d8;
+      --red:#b84a42;--text:#243127;--muted:#6d796f;--border:rgba(47,111,78,.16);
+      --shadow:0 16px 40px rgba(30,60,42,.12);--radius:24px;
+    }
+    body.dark{
+      --bg:#0f1712;--bg2:#16241a;--paper:rgba(20,31,23,.96);
+      --green:#7ee0a3;--green-dark:#f2fff5;--soft:rgba(126,224,163,.16);
+      --blue:#9acbff;--blue-soft:rgba(154,203,255,.16);--orange:#ffc46b;--orange-soft:rgba(255,196,107,.16);
+      --red:#ff9b91;--text:#f6fff8;--muted:#d5e7da;--border:rgba(242,255,245,.14);
+      --shadow:0 16px 40px rgba(0,0,0,.35);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:Arial,sans-serif;background:linear-gradient(180deg,var(--bg),var(--bg2));color:var(--text);min-height:100vh}
+    a{text-decoration:none;color:inherit}button{font:inherit;border:0;cursor:pointer}
+    .page{width:min(1180px,calc(100% - 32px));margin:auto}
+    header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+    .logo{display:flex;gap:12px;align-items:center;font-weight:900;color:var(--green-dark)}
+    .logo b{font-family:Georgia,serif;font-size:19px}.mark{width:44px;height:44px;border-radius:16px;background:linear-gradient(135deg,var(--green),var(--blue));display:grid;place-items:center;color:white;font-size:22px}
+    .menu{display:flex;align-items:center;gap:11px;font-size:14px;font-weight:800;color:var(--muted);flex-wrap:wrap}
+    .menu a:hover{color:var(--green-dark)}
+    .btn{padding:10px 15px;border-radius:999px;font-weight:900;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+    .btn-primary{background:var(--green);color:white}.dark .btn-primary{color:#07200f}
+    .btn-light{background:var(--paper);color:var(--green-dark);border:1px solid var(--border)}
+    .btn-danger{background:color-mix(in srgb,var(--red) 15%,transparent);color:var(--red);border:1px solid color-mix(in srgb,var(--red) 28%,transparent)}
+    .btn-small{padding:8px 11px;font-size:13px}.hidden{display:none!important}
+    .pill{display:none;background:var(--paper);border:1px solid var(--border);color:var(--green-dark);font-weight:900;padding:8px 11px;border-radius:999px;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    body.logged .pill{display:inline-flex}body.logged #authOpen{display:none}
+    #adminNav,#accountNav{display:none}body.logged #accountNav{display:inline}body.editor #adminNav{display:inline}
+    .icon{width:40px;height:40px;border-radius:14px;background:var(--paper);border:1px solid var(--border);color:var(--green-dark);position:relative}
+    .count{position:absolute;right:-5px;top:-5px;min-width:20px;height:20px;border-radius:99px;background:var(--red);color:white;font-size:12px;display:none;place-items:center}
+    .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center;padding:58px 0 34px}
+    h1{font-family:Georgia,serif;font-size:clamp(42px,7vw,82px);line-height:.96;color:var(--green-dark);letter-spacing:-.04em}
+    .hero p,.sub{color:var(--muted);font-size:18px;line-height:1.7;margin-top:18px}
+    .badge{display:inline-flex;gap:8px;align-items:center;background:var(--paper);border:1px solid var(--border);box-shadow:var(--shadow);border-radius:999px;padding:10px 14px;color:var(--green-dark);font-weight:900;margin-bottom:18px}
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+    .hero-card{min-height:410px;border-radius:34px;background:linear-gradient(135deg,rgba(47,111,78,.9),rgba(93,143,201,.78));box-shadow:var(--shadow);position:relative;overflow:hidden;color:white;padding:28px}
+    .hero-card:before{content:"";position:absolute;inset:45px;border:2px dashed rgba(255,255,255,.45);border-radius:60% 40% 55% 45%;transform:rotate(-10deg)}
+    .hero-note{position:absolute;right:24px;bottom:24px;width:min(330px,calc(100% - 48px));background:rgba(255,255,255,.92);color:#243127;border-radius:24px;padding:20px}
+    .dark .hero-note{background:rgba(20,31,23,.96);color:var(--text)}
+    .hero-note h3{color:var(--green-dark);font-family:Georgia,serif;margin-bottom:8px}.hero-note p{color:var(--muted);font-size:15px;margin:0}
+    .section{padding:38px 0}.head{display:flex;align-items:end;justify-content:space-between;gap:16px;border-bottom:1px solid var(--border);padding-bottom:13px;margin-bottom:20px}
+    h2{font-family:Georgia,serif;color:var(--green-dark);font-size:clamp(30px,4vw,46px);letter-spacing:-.035em}
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .card,.panel,.stat{background:var(--paper);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
+    .panel{padding:23px}.card{padding:18px;display:grid;gap:12px}.stat{padding:20px}.stat strong{font-size:33px;color:var(--green-dark);display:block}.stat span{color:var(--muted);font-weight:800}
+    h3,h4{color:var(--green-dark);font-family:Georgia,serif}.card p,.panel p{color:var(--muted);line-height:1.65}
+    input,textarea,select{width:100%;padding:12px 13px;border:1px solid var(--border);border-radius:15px;background:color-mix(in srgb,var(--paper) 92%,white 8%);color:var(--text);font:inherit;outline:none}
+    .dark input,.dark textarea,.dark select{background:rgba(8,14,10,.72)}textarea{min-height:95px;resize:vertical}.field{display:flex;flex-direction:column;gap:7px;color:var(--green-dark);font-size:14px;font-weight:900}.full{grid-column:1/-1}.form{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:14px}
+    .meta{display:flex;gap:8px;flex-wrap:wrap}.tag{padding:7px 10px;border-radius:999px;background:var(--soft);color:var(--green-dark);font-size:13px;font-weight:900}.tag.blue{background:var(--blue-soft);color:color-mix(in srgb,var(--blue) 75%,var(--text))}.tag.orange{background:var(--orange-soft);color:color-mix(in srgb,var(--orange) 72%,var(--text))}
+    .status{padding:7px 10px;border-radius:999px;font-size:12px;font-weight:900;background:var(--orange-soft);color:color-mix(in srgb,var(--orange) 72%,var(--text))}.published,.open{background:var(--soft);color:var(--green-dark)}.rejected,.closed{background:color-mix(in srgb,var(--red) 17%,transparent);color:var(--red)}
+    .photo{height:190px;border-radius:20px;background:linear-gradient(135deg,var(--green),var(--orange));display:grid;place-items:center;overflow:hidden;color:white;font-size:42px}.photo img{width:100%;height:100%;object-fit:cover}
+    .empty,.note,.comment{padding:14px;border:1px dashed var(--border);background:color-mix(in srgb,var(--paper) 80%,transparent);border-radius:18px;color:var(--muted);line-height:1.55}
+    .list{display:grid;gap:12px}.filters{display:grid;grid-template-columns:1.4fr .8fr;gap:12px;margin-bottom:18px}
+    .modal,.auth{position:fixed;inset:0;background:rgba(20,35,26,.48);z-index:60;display:none;place-items:center;padding:20px}.modal.open,.auth.open{display:grid}
+    .box{width:min(760px,100%);max-height:92vh;overflow:auto;background:var(--paper);border:1px solid var(--border);box-shadow:var(--shadow);border-radius:28px;padding:24px}
+    .box.small{width:min(460px,100%)}.top{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;margin-bottom:16px}.close{width:40px;height:40px;border-radius:14px;background:var(--paper);border:1px solid var(--border);color:var(--green-dark);font-weight:900;font-size:20px}
+    .tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--soft);border-radius:18px;padding:6px;margin-bottom:14px}.tab{border-radius:14px;padding:11px;background:transparent;color:var(--green-dark);font-weight:900}.tab.active{background:var(--paper)}
+    .message{display:none;margin-top:10px;padding:12px;border-radius:16px;font-weight:900}.message.ok{display:block;background:var(--soft);color:var(--green-dark)}.message.error{display:block;background:color-mix(in srgb,var(--red) 18%,transparent);color:var(--red)}
+    .notify{position:fixed;right:18px;top:72px;width:min(400px,calc(100% - 36px));background:var(--paper);border:1px solid var(--border);box-shadow:var(--shadow);border-radius:24px;padding:16px;z-index:55;display:none}.notify.open{display:block}
+    footer{margin-top:35px;padding:32px 0;border-top:1px solid var(--border);color:var(--muted);font-weight:800}
+    @media(max-width:980px){.hero,.grid2{grid-template-columns:1fr}.grid3,.grid4{grid-template-columns:repeat(2,1fr)}}@media(max-width:680px){.page{width:min(100% - 20px,1180px)}.grid3,.grid4,.form,.filters{grid-template-columns:1fr}.head{flex-direction:column;align-items:flex-start}.menu a:nth-child(n+5){display:none}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="page nav">
+    <a class="logo" href="#top"><span class="mark">🧭</span><b>Мир вокруг нас</b></a>
+    <nav class="menu">
+      <a href="#search">Поиск</a><a href="#posts">Посты</a><a href="#hikes">Походы</a><a href="#rating">Рейтинг</a><a href="#articles">Статьи</a>
+      <a id="accountNav" href="#account">Кабинет</a><a id="adminNav" href="#admin">Редактор</a>
+      <button class="icon" id="theme">🌙</button>
+      <button class="icon hidden" id="notifyBtn">🔔<span id="notifyCount" class="count">0</span></button>
+      <span class="pill" id="userPill">Гость</span>
+      <button class="btn btn-light btn-small hidden" id="logout">Выйти</button>
+      <button class="btn btn-primary" id="authOpen">Войти</button>
+    </nav>
+  </div>
+</header>
+
+<div class="notify" id="notifyPanel"><div class="top"><h3>Уведомления</h3><button class="btn btn-light btn-small" id="readNotes">Прочитано</button></div><div id="notes"></div></div>
+
+<main class="page" id="top">
+  <section class="hero">
+    <div>
+      <div class="badge">🏫 Школьный туристический клуб</div>
+      <h1>Мир вокруг нас</h1>
+      <p>Сайт клуба с походами, идеями участников, расписанием, отзывами родителей, рейтингом активности, профилями и панелью редактора.</p>
+      <div class="actions"><a href="#about" class="btn btn-primary">О клубе</a><a href="#hikes" class="btn btn-light">Ближайшие походы</a><a href="#ideas" class="btn btn-light">Предложить идею</a></div>
+    </div>
+    <div class="hero-card"><div class="hero-note"><h3>Больше школьной системы</h3><p>Добавлены уровни, баллы, профили, отзывы, статьи, расписание и инструменты редактора.</p></div></div>
+  </section>
+
+  <section class="grid4">
+    <div class="stat"><strong id="postsCount">0</strong><span>постов</span></div>
+    <div class="stat"><strong id="usersCount">0</strong><span>участников</span></div>
+    <div class="stat"><strong id="ideasCount">0</strong><span>идей на проверке</span></div>
+    <div class="stat"><strong id="pointsCount">0</strong><span>баллов активности</span></div>
+  </section>
+
+  <section id="about" class="section">
+    <div class="head"><div><h2>О клубе</h2><p class="sub">Клуб развивает интерес к природе, краеведению, командной работе и безопасному туризму.</p></div></div>
+    <div class="grid3">
+      <div class="panel"><h3>Цель</h3><p>Помочь школьникам узнавать мир вокруг себя через прогулки, экскурсии и учебные маршруты.</p></div>
+      <div class="panel"><h3>Безопасность</h3><p>Перед мероприятиями участники изучают правила поведения и памятку похода.</p></div>
+      <div class="panel"><h3>Активность</h3><p>За идеи, участие, комментарии и опубликованные маршруты участники получают баллы.</p></div>
+    </div>
+  </section>
+
+  <section id="search" class="section">
+    <div class="head"><div><h2>Поиск по сайту</h2><p class="sub">Поиск работает по постам, походам, идеям, новостям, статьям и участникам.</p></div></div>
+    <div class="panel"><input id="globalSearch" type="search" placeholder="Введите слово: лес, музей, безопасность, имя участника..."><div class="list" id="searchResults" style="margin-top:14px"></div></div>
+  </section>
+
+  <section id="posts" class="section">
+    <div class="head"><div><h2>Посты и фотоотчёты</h2><p class="sub">Редактор может публиковать и редактировать посты, пользователи — комментировать.</p></div></div>
+    <div class="filters"><input id="postSearch" placeholder="Поиск по постам"><select id="postFilter"><option value="all">Все типы</option><option>Лёгкий маршрут</option><option>Средний маршрут</option><option>Сложный маршрут</option><option>Учебная экскурсия</option><option>Поход</option><option>Экскурсия</option></select></div>
+    <div class="grid3" id="postsList"></div>
+  </section>
+
+  <section id="ideas" class="section">
+    <div class="head"><div><h2>Идеи участников</h2><p class="sub">Идеи проходят модерацию редактора, а участники могут поддерживать их голосами.</p></div></div>
+    <div class="panel guest"><h3>Нужен аккаунт</h3><p>Чтобы предложить идею, войдите или зарегистрируйтесь.</p><div class="actions"><button class="btn btn-primary" onclick="openAuth()">Войти / зарегистрироваться</button></div></div>
+    <div class="panel account">
+      <h3>Предложить идею</h3>
+      <form id="ideaForm"><div class="form">
+        <label class="field">Название<input id="ideaTitle" required></label><label class="field">Место<input id="ideaPlace" required></label>
+        <label class="field">Для кого<input id="ideaGroup" required></label><label class="field">Тип<select id="ideaType"><option>Поход</option><option>Экскурсия</option><option>Прогулка</option></select></label>
+        <label class="field full">Фото<input id="ideaPhoto" type="file" accept="image/*"></label><label class="field full">Описание<textarea id="ideaDesc" required></textarea></label>
+      </div><div class="actions"><button class="btn btn-primary">Отправить</button></div><div id="ideaMsg" class="message"></div></form>
+    </div>
+    <div class="list" id="ideasList" style="margin-top:18px"></div>
+  </section>
+
+  <section id="hikes" class="section">
+    <div class="head"><div><h2>Ближайшие походы</h2><p class="sub">Редактор видит список участников и может скачать его в CSV.</p></div></div>
+    <div class="grid3" id="hikesList"></div>
+  </section>
+
+  <section id="schedule" class="section">
+    <div class="head"><div><h2>Расписание занятий клуба</h2><p class="sub">Когда проходят встречи, подготовка и инструктаж.</p></div></div>
+    <div class="grid3" id="scheduleList"></div>
+  </section>
+
+  <section id="team" class="section">
+    <div class="head"><div><h2>Руководители и актив клуба</h2><p class="sub">Роли можно заменить на реальные данные школы.</p></div></div>
+    <div class="grid3" id="teamList"></div>
+  </section>
+
+  <section id="parents" class="section">
+    <div class="head"><div><h2>Отзывы родителей</h2><p class="sub">Раздел добавляет сайту школьной официальности и доверия.</p></div></div>
+    <div class="grid3" id="reviewsList"></div>
+  </section>
+
+  <section id="rating" class="section">
+    <div class="head"><div><h2>Рейтинг активных участников</h2><p class="sub">Баллы начисляются за идеи, опубликованные маршруты, комментарии, лайки и участие в походах.</p></div></div>
+    <div class="grid3" id="leaderboard"></div>
+  </section>
+
+  <section id="articles" class="section">
+    <div class="head"><div><h2>Полезные статьи</h2><p class="sub">Материалы для участников: подготовка, безопасность, организация.</p></div></div>
+    <div class="grid3" id="articlesList"></div>
+  </section>
+
+  <section id="account" class="section account">
+    <div class="head"><div><h2>Личный кабинет</h2><p class="sub">Профиль, уровень, баллы, идеи и записи на походы.</p></div></div>
+    <div class="grid2"><div class="panel"><h3>Мой профиль</h3><div id="myProfile"></div></div><div class="panel"><h3>Мои идеи</h3><div class="list" id="myIdeas"></div></div></div>
+  </section>
+
+  <section id="admin" class="section editor">
+    <div class="head"><div><h2>Панель редактора</h2><p class="sub">Редактирование постов и походов, модерация идей, блокировка пользователей.</p></div></div>
+    <div class="grid2">
+      <div class="panel"><h3>Добавить пост</h3><form id="postForm"><div class="form">
+        <label class="field">Название<input id="postTitle" required></label><label class="field">Дата<input id="postDate" required></label>
+        <label class="field">Место<input id="postPlace" required></label><label class="field">Участники<input id="postChildren" required></label>
+        <label class="field">Тип<select id="postLevel"><option>Лёгкий маршрут</option><option>Средний маршрут</option><option>Сложный маршрут</option><option>Учебная экскурсия</option><option>Поход</option><option>Экскурсия</option></select></label><label class="field">Значок<input id="postEmoji" value="🌲"></label>
+        <label class="field full">Фото<input id="postPhoto" type="file" accept="image/*"></label><label class="field full">Описание<textarea id="postDesc" required></textarea></label>
+      </div><div class="actions"><button class="btn btn-primary">Опубликовать</button></div></form></div>
+
+      <div class="panel"><h3>Добавить поход</h3><form id="hikeForm"><div class="form">
+        <label class="field">Название<input id="hikeTitle" required></label><label class="field">Дата<input id="hikeDate" required></label>
+        <label class="field">Место<input id="hikePlace" required></label><label class="field">Статус<select id="hikeStatus"><option value="open">Набор открыт</option><option value="closed">Мест нет</option><option value="done">Завершён</option></select></label>
+        <label class="field full">Что взять<input id="hikeTake" required></label><label class="field full">Описание<textarea id="hikeDesc" required></textarea></label>
+      </div><div class="actions"><button class="btn btn-primary">Добавить</button></div></form></div>
+
+      <div class="panel"><h3>Модерация идей</h3><div class="list" id="adminIdeas"></div></div>
+      <div class="panel"><h3>Пользователи</h3><div class="list" id="adminUsers"></div></div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="page">© 2026 Туристический клуб «Мир вокруг нас». Контакты школы можно добавить в отдельный блок.</div></footer>
+
+<div class="auth" id="auth"><div class="box small"><div class="top"><div><h3 id="authTitle">Вход</h3><p class="sub">Войдите, чтобы пользоваться сайтом.</p></div><button class="close" onclick="closeAuth()">×</button></div>
+  <div class="tabs"><button class="tab active" id="loginTab">Вход</button><button class="tab" id="regTab">Регистрация</button></div>
+  <form id="loginForm"><div class="form" style="grid-template-columns:1fr"><label class="field">Логин<input id="login" required></label><label class="field">Пароль<input id="password" type="password" required></label></div><div class="actions"><button class="btn btn-primary">Войти</button></div></form>
+  <form id="regForm" class="hidden"><div class="form" style="grid-template-columns:1fr"><label class="field">Имя<input id="regName" required></label><label class="field">Класс / группа<input id="regGroup" required></label><label class="field">Логин<input id="regLogin" required></label><label class="field">Пароль<input id="regPass" type="password" required></label></div><div class="actions"><button class="btn btn-primary">Создать аккаунт</button></div></form>
+  <div id="authMsg" class="message"></div>
+</div></div>
+
+<div class="modal" id="modal"><div class="box"><div class="top"><div><h3 id="modalTitle">Подробнее</h3><p class="sub" id="modalSub"></p></div><button class="close" onclick="closeModal()">×</button></div><div id="modalBody"></div></div></div>
+<div class="modal" id="joinModal"><div class="box small"><div class="top"><div><h3>Анкета записи</h3><p class="sub" id="joinTitle"></p></div><button class="close" onclick="closeJoin()">×</button></div><form id="joinForm"><div class="form" style="grid-template-columns:1fr"><label class="field">Телефон родителя<input id="parentPhone" required></label><label class="field">Опыт походов<input id="experience"></label><label class="field">Ограничения / здоровье<textarea id="health"></textarea></label></div><div class="actions"><button class="btn btn-primary">Записаться</button></div></form></div></div>
+
+<script>
+let state={}, token=localStorage.getItem("mn_token_plus")||"", activeHike="";
+const $=id=>document.getElementById(id);
+function esc(v){return String(v??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#039;")}
+async function api(path,opt={}){const r=await fetch(path,{...opt,headers:{"Content-Type":"application/json",...(token?{Authorization:"Bearer "+token}:{}),...(opt.headers||{})}});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||"Ошибка");return d}
+function fileData(input){return new Promise(res=>{const f=input.files&&input.files[0];if(!f)return res("");const rd=new FileReader();rd.onload=()=>res(rd.result);rd.onerror=()=>res("");rd.readAsDataURL(f)})}
+function message(el,t,type="ok"){el.textContent=t;el.className="message "+type;setTimeout(()=>{el.className="message";el.textContent=""},3500)}
+async function load(){state=await api("/api/state");render()}
+function render(){
+  const me=state.me, editor=me&&me.role==="editor";
+  document.body.classList.toggle("logged",!!me);document.body.classList.toggle("editor",!!editor);
+  document.querySelectorAll(".account").forEach(e=>e.style.display=me?"block":"none");
+  document.querySelectorAll(".guest").forEach(e=>e.style.display=me?"none":"block");
+  document.querySelectorAll(".editor").forEach(e=>e.style.display=editor?"block":"none");
+  $("logout").classList.toggle("hidden",!me);$("notifyBtn").classList.toggle("hidden",!me);$("userPill").textContent=me?(editor?"🛠️ Редактор":"👤 "+me.name):"Гость";
+  renderStats();renderSearch();renderPosts();renderIdeas();renderHikes();renderSchedule();renderTeam();renderReviews();renderLeaderboard();renderArticles();renderAccount();renderAdmin();renderNotes()
+}
+function renderStats(){
+  $("postsCount").textContent=state.posts.length;$("usersCount").textContent=state.publicUsers.length;
+  $("ideasCount").textContent=state.ideas.filter(i=>i.status==="waiting").length;
+  $("pointsCount").textContent=state.publicUsers.reduce((s,u)=>s+u.points,0)
+}
+function status(s){return s==="published"?"Опубликовано":s==="rejected"?"Отклонено":"Ожидает"}
+function hikeStatus(s){return s==="closed"?"Мест нет":s==="done"?"Завершён":"Набор открыт"}
+function img(item){return `<div class="photo">${item.photo?`<img src="${item.photo}">`:esc(item.emoji||"🌲")}</div>`}
+function renderPosts(){
+  const q=$("postSearch").value.toLowerCase(), f=$("postFilter").value;
+  const posts=state.posts.filter(p=>(!q||[p.title,p.place,p.description,p.children,p.level].join(" ").toLowerCase().includes(q))&&(f==="all"||p.level===f));
+  $("postsList").innerHTML=posts.length?posts.map(p=>`<article class="card">${img(p)}<h3>${esc(p.title)}</h3><p>${esc(p.description)}</p><div class="meta"><span class="tag">📅 ${esc(p.date)}</span><span class="tag">📍 ${esc(p.place)}</span><span class="tag orange">${esc(p.level)}</span></div><div class="actions"><button class="btn btn-light btn-small" onclick="openPost('${p.id}')">Подробнее</button>${state.me?.role==="editor"?`<button class="btn btn-light btn-small" onclick="editPost('${p.id}')">Редактировать</button><button class="btn btn-danger btn-small" onclick="deletePost('${p.id}')">Удалить</button>`:""}</div></article>`).join(""):`<div class="empty">Посты не найдены.</div>`
+}
+function renderIdeas(){
+  $("ideasList").innerHTML=state.ideas.length?state.ideas.map(i=>{const liked=state.me&&(i.likes||[]).includes(state.me.id);return `<article class="card">${i.photo?`<div class="photo"><img src="${i.photo}"></div>`:""}<div class="meta"><span class="status ${i.status}">${status(i.status)}</span><span class="tag blue" onclick="openProfile('${i.authorId}')">👤 ${esc(i.authorName)}</span><span class="tag orange">👍 ${(i.likes||[]).length}</span></div><h3>${esc(i.title)}</h3><p>${esc(i.description)}</p><div class="meta"><span class="tag">📍 ${esc(i.place)}</span><span class="tag">${esc(i.type)}</span></div>${i.editorComment?`<div class="comment">Комментарий редактора: ${esc(i.editorComment)}</div>`:""}${state.me&&state.me.role!=="editor"?`<button class="btn ${liked?"btn-light":"btn-primary"} btn-small" onclick="likeIdea('${i.id}')">${liked?"Убрать голос":"Поддержать"}</button>`:""}</article>`}).join(""):`<div class="empty">Идей пока нет.</div>`
+}
+function renderHikes(){
+  $("hikesList").innerHTML=state.hikes.length?state.hikes.map(h=>{const joined=state.me&&(h.joined||[]).some(j=>j.userId===state.me.id);return `<article class="card"><div class="meta"><span class="status ${h.status}">${hikeStatus(h.status)}</span><span class="tag blue">📅 ${esc(h.date)}</span></div><h3>${esc(h.title)}</h3><p>${esc(h.description)}</p><div class="meta"><span class="tag">📍 ${esc(h.place)}</span><span class="tag">🎒 ${esc(h.take)}</span><span class="tag orange">👥 ${(h.joined||[]).length}</span></div><div class="actions">${state.me&&state.me.role!=="editor"&&h.status==="open"?`<button class="btn ${joined?"btn-light":"btn-primary"} btn-small" onclick="openJoin('${h.id}')">${joined?"Отменить запись":"Записаться"}</button>`:""}<button class="btn btn-light btn-small" onclick="openHike('${h.id}')">Подробнее</button>${state.me?.role==="editor"?`<button class="btn btn-light btn-small" onclick="editHike('${h.id}')">Редактировать</button><a class="btn btn-light btn-small" href="/api/hikes/${h.id}/participants.csv?token=${token}">Скачать CSV</a><button class="btn btn-danger btn-small" onclick="deleteHike('${h.id}')">Удалить</button>`:""}</div></article>`}).join(""):`<div class="empty">Походов пока нет.</div>`
+}
+function renderSchedule(){$("scheduleList").innerHTML=state.schedule.map(s=>`<div class="card"><span class="tag blue">${esc(s.day)} · ${esc(s.time)}</span><h3>${esc(s.title)}</h3><p>${esc(s.place)}</p></div>`).join("")}
+function renderTeam(){$("teamList").innerHTML=state.team.map(t=>`<div class="card"><span class="tag">🧑‍🤝‍🧑 ${esc(t.role)}</span><h3>${esc(t.name)}</h3><p>${esc(t.text)}</p></div>`).join("")}
+function renderReviews(){$("reviewsList").innerHTML=state.parentReviews.map(r=>`<div class="card"><h3>${esc(r.author)}</h3><p>“${esc(r.text)}”</p></div>`).join("")}
+function renderLeaderboard(){$("leaderboard").innerHTML=state.leaderboard.length?state.leaderboard.map((u,i)=>`<div class="card"><span class="tag orange">#${i+1}</span><h3 onclick="openProfile('${u.id}')">${esc(u.name)}</h3><p>${esc(u.group)} · ${esc(u.level)}</p><strong>${u.points} баллов</strong></div>`).join(""):`<div class="empty">Пока нет участников рейтинга.</div>`}
+function renderArticles(){$("articlesList").innerHTML=state.articles.map(a=>`<div class="card"><span class="tag blue">${esc(a.category)}</span><h3>${esc(a.title)}</h3><p>${esc(a.text)}</p></div>`).join("")}
+function renderAccount(){if(!state.me)return;$("myProfile").innerHTML=`<p><b>${esc(state.me.name)}</b><br>${esc(state.me.group)}</p><div class="meta"><span class="tag">${esc(state.me.level)}</span><span class="tag orange">${state.me.points} баллов</span></div><div class="list" style="margin-top:12px">${(state.me.badges||[]).map(b=>`<div class="comment">🏅 ${esc(b)}</div>`).join("")||'<div class="empty">Достижений пока нет.</div>'}</div>`;$("myIdeas").innerHTML=state.ideas.filter(i=>i.authorId===state.me.id).map(i=>`<div class="comment"><b>${esc(i.title)}</b><br>${status(i.status)}${i.editorComment?`<br>${esc(i.editorComment)}`:""}</div>`).join("")||'<div class="empty">Идей пока нет.</div>'}
+function renderAdmin(){if(state.me?.role!=="editor")return;$("adminIdeas").innerHTML=state.ideas.map(i=>`<div class="comment"><b>${esc(i.title)}</b><br>${status(i.status)} · ${esc(i.authorName)}<textarea id="c_${i.id}" placeholder="Комментарий">${esc(i.editorComment||"")}</textarea><div class="actions"><button class="btn btn-primary btn-small" onclick="moderateIdea('${i.id}','publish')">Опубликовать</button><button class="btn btn-light btn-small" onclick="moderateIdea('${i.id}','reject')">Отклонить</button><button class="btn btn-danger btn-small" onclick="moderateIdea('${i.id}','delete')">Удалить</button></div></div>`).join("")||'<div class="empty">Идей нет.</div>';$("adminUsers").innerHTML=state.users.filter(u=>u.role!=="editor").map(u=>`<div class="comment"><b onclick="openProfile('${u.id}')">${esc(u.name)}</b><br>${esc(u.group)} · ${esc(u.level)} · ${u.points} баллов${u.blocked?'<br><span class="tag">Заблокирован</span>':""}<div class="actions"><button class="btn ${u.blocked?'btn-light':'btn-danger'} btn-small" onclick="toggleBlock('${u.id}')">${u.blocked?'Разблокировать':'Заблокировать'}</button></div></div>`).join("")||'<div class="empty">Пользователей нет.</div>'}
+function renderSearch(){const q=($("globalSearch").value||"").toLowerCase().trim();if(!q){$("searchResults").innerHTML='<div class="empty">Введите запрос для поиска.</div>';return}let results=[];function add(type,title,text,action){if([title,text].join(" ").toLowerCase().includes(q))results.push({type,title,text,action})}state.posts.forEach(p=>add("Пост",p.title,p.description,`openPost('${p.id}')`));state.hikes.forEach(h=>add("Поход",h.title,h.description,`openHike('${h.id}')`));state.ideas.forEach(i=>add("Идея",i.title,i.description,``));state.news.forEach(n=>add("Новость",n.title,n.text,``));state.articles.forEach(a=>add("Статья",a.title,a.text,``));state.publicUsers.forEach(u=>add("Участник",u.name,u.group+" "+u.level,`openProfile('${u.id}')`));$("searchResults").innerHTML=results.length?results.slice(0,12).map(r=>`<div class="comment"><span class="tag">${r.type}</span><br><b>${esc(r.title)}</b><br>${esc(r.text).slice(0,170)}${r.action?`<div class="actions"><button class="btn btn-light btn-small" onclick="${r.action}">Открыть</button></div>`:""}</div>`).join(""):'<div class="empty">Ничего не найдено.</div>'}
+function renderNotes(){if(!state.me)return;const notes=state.notifications||[], unread=notes.filter(n=>!n.read).length;$("notifyCount").style.display=unread?"grid":"none";$("notifyCount").textContent=unread;$("notes").innerHTML=notes.length?notes.map(n=>`<div class="comment"><b>${new Date(n.createdAt).toLocaleString()}</b><br>${esc(n.text)}</div>`).join(""):'<div class="empty">Уведомлений нет.</div>'}
+function openAuth(){$("auth").classList.add("open")}function closeAuth(){$("auth").classList.remove("open")}function closeModal(){$("modal").classList.remove("open")}function closeJoin(){$("joinModal").classList.remove("open")}
+$("authOpen").onclick=openAuth;$("loginTab").onclick=()=>{loginTab.classList.add("active");regTab.classList.remove("active");loginForm.classList.remove("hidden");regForm.classList.add("hidden")};$("regTab").onclick=()=>{regTab.classList.add("active");loginTab.classList.remove("active");regForm.classList.remove("hidden");loginForm.classList.add("hidden")};
+$("theme").onclick=()=>{document.body.classList.toggle("dark");localStorage.setItem("mn_theme_plus",document.body.classList.contains("dark")?"dark":"light")};if(localStorage.getItem("mn_theme_plus")==="dark")document.body.classList.add("dark");
+$("notifyBtn").onclick=()=>$("notifyPanel").classList.toggle("open");$("readNotes").onclick=async()=>{await api("/api/notifications/read",{method:"POST",body:"{}"});await load()};
+$("loginForm").onsubmit=async e=>{e.preventDefault();try{const d=await api("/api/login",{method:"POST",body:JSON.stringify({login:$("login").value,password:$("password").value})});token=d.token;localStorage.setItem("mn_token_plus",token);closeAuth();await load()}catch(err){message($("authMsg"),err.message,"error")}};
+$("regForm").onsubmit=async e=>{e.preventDefault();try{const d=await api("/api/register",{method:"POST",body:JSON.stringify({name:$("regName").value,group:$("regGroup").value,login:$("regLogin").value,password:$("regPass").value})});token=d.token;localStorage.setItem("mn_token_plus",token);closeAuth();await load()}catch(err){message($("authMsg"),err.message,"error")}};
+$("logout").onclick=async()=>{await api("/api/logout",{method:"POST",body:"{}"}).catch(()=>{});token="";localStorage.removeItem("mn_token_plus");await load()};
+$("globalSearch").oninput=renderSearch;$("postSearch").oninput=renderPosts;$("postFilter").onchange=renderPosts;
+$("ideaForm").onsubmit=async e=>{e.preventDefault();const photo=await fileData($("ideaPhoto"));try{await api("/api/ideas",{method:"POST",body:JSON.stringify({title:$("ideaTitle").value,place:$("ideaPlace").value,group:$("ideaGroup").value,type:$("ideaType").value,description:$("ideaDesc").value,photo})});e.target.reset();message($("ideaMsg"),"Идея отправлена.","ok");await load()}catch(err){message($("ideaMsg"),err.message,"error")}};
+$("postForm").onsubmit=async e=>{e.preventDefault();const photo=await fileData($("postPhoto"));await api("/api/posts",{method:"POST",body:JSON.stringify({title:$("postTitle").value,date:$("postDate").value,place:$("postPlace").value,children:$("postChildren").value,level:$("postLevel").value,emoji:$("postEmoji").value,description:$("postDesc").value,photo})});e.target.reset();await load()};
+$("hikeForm").onsubmit=async e=>{e.preventDefault();await api("/api/hikes",{method:"POST",body:JSON.stringify({title:$("hikeTitle").value,date:$("hikeDate").value,place:$("hikePlace").value,status:$("hikeStatus").value,take:$("hikeTake").value,description:$("hikeDesc").value})});e.target.reset();await load()};
+async function likeIdea(id){await api(`/api/ideas/${id}/like`,{method:"POST",body:"{}"});await load()}async function moderateIdea(id,action){await api(`/api/ideas/${id}/moderate`,{method:"POST",body:JSON.stringify({action,editorComment:$("c_"+id)?.value||""})});await load()}
+async function deletePost(id){await api(`/api/posts/${id}`,{method:"DELETE"});await load()}async function deleteHike(id){await api(`/api/hikes/${id}`,{method:"DELETE"});await load()}async function toggleBlock(id){await api(`/api/users/${id}/toggle-block`,{method:"POST",body:"{}"});await load()}
+function openProfile(id){const u=state.publicUsers.find(x=>x.id===id)||state.users.find(x=>x.id===id);if(!u)return;$("modalTitle").textContent=u.name;$("modalSub").textContent=u.group;$("modalBody").innerHTML=`<div class="meta"><span class="tag">${esc(u.level)}</span><span class="tag orange">${u.points} баллов</span></div><div class="list" style="margin-top:12px">${(u.badges||[]).map(b=>`<div class="comment">🏅 ${esc(b)}</div>`).join("")||'<div class="empty">Достижений пока нет.</div>'}</div>`;$("modal").classList.add("open")}
+function openPost(id){const p=state.posts.find(x=>x.id===id);$("modalTitle").textContent=p.title;$("modalSub").textContent=p.place+" · "+p.date;$("modalBody").innerHTML=`${img(p)}<p>${esc(p.description)}</p><h3>Комментарии</h3><div class="list">${(p.comments||[]).map(c=>`<div class="comment"><b>${esc(c.author)}</b><br>${esc(c.text)}</div>`).join("")||'<div class="empty">Комментариев пока нет.</div>'}</div>${state.me?`<form id="commentForm"><label class="field">Комментарий<textarea id="commentText" required></textarea></label><div class="actions"><button class="btn btn-primary">Отправить</button></div></form>`:'<div class="empty">Войдите, чтобы комментировать.</div>'}`;$("modal").classList.add("open");if(state.me){$("commentForm").onsubmit=async e=>{e.preventDefault();await api(`/api/posts/${id}/comments`,{method:"POST",body:JSON.stringify({text:$("commentText").value})});await load();openPost(id)}}}
+function openHike(id){const h=state.hikes.find(x=>x.id===id);$("modalTitle").textContent=h.title;$("modalSub").textContent=h.place+" · "+h.date;$("modalBody").innerHTML=`<p>${esc(h.description)}</p><div class="meta"><span class="tag">🎒 ${esc(h.take)}</span><span class="tag orange">👥 ${(h.joined||[]).length}</span></div>${state.me?.role==="editor"?`<h3>Список участников</h3><div class="list">${(h.joined||[]).map(j=>`<div class="comment"><b>${esc(j.name)}, ${esc(j.group)}</b><br>Телефон родителя: ${esc(j.parentPhone||"—")}<br>Опыт: ${esc(j.experience||"—")}<br>Здоровье: ${esc(j.health||"—")}</div>`).join("")||'<div class="empty">Пока никто не записался.</div>'}</div><div class="actions"><a class="btn btn-primary" href="/api/hikes/${h.id}/participants.csv?token=${token}">Скачать список CSV</a></div>`:""}`;$("modal").classList.add("open")}
+function openJoin(id){if(!state.me)return openAuth();const h=state.hikes.find(x=>x.id===id);const joined=(h.joined||[]).some(j=>j.userId===state.me.id);if(joined)return joinHike(id,{});activeHike=id;$("joinTitle").textContent=h.title;$("joinModal").classList.add("open")}
+$("joinForm").onsubmit=async e=>{e.preventDefault();await joinHike(activeHike,{parentPhone:$("parentPhone").value,experience:$("experience").value,health:$("health").value});closeJoin();e.target.reset()};async function joinHike(id,form){await api(`/api/hikes/${id}/join`,{method:"POST",body:JSON.stringify({form})});await load()}
+function editPost(id){const p=state.posts.find(x=>x.id===id);const title=prompt("Название",p.title);if(title===null)return;const date=prompt("Дата",p.date);const place=prompt("Место",p.place);const children=prompt("Участники",p.children);const level=prompt("Тип/сложность",p.level);const description=prompt("Описание",p.description);api(`/api/posts/${id}`,{method:"PUT",body:JSON.stringify({title,date,place,children,level,description})}).then(load)}
+function editHike(id){const h=state.hikes.find(x=>x.id===id);const title=prompt("Название",h.title);if(title===null)return;const date=prompt("Дата",h.date);const place=prompt("Место",h.place);const status=prompt("Статус: open / closed / done",h.status);const take=prompt("Что взять",h.take);const description=prompt("Описание",h.description);api(`/api/hikes/${id}`,{method:"PUT",body:JSON.stringify({title,date,place,status,take,description})}).then(load)}
+load().catch(e=>{document.body.innerHTML=`<main class="page" style="padding:40px"><h1>Ошибка</h1><p>${esc(e.message)}</p><p>Открой сайт через сервер: http://localhost:3000</p></main>`})
+</script>
+</body>
+</html>
